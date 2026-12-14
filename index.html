@@ -65,6 +65,13 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--work); outl
 .month-nav button { background: none; border: 1px solid var(--line); border-radius: 999px; width: 36px; height: 36px; }
 .month-nav button[disabled] { opacity: .3; cursor: default; }
 .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+/* tablet and desktop: buttons sit to the right of the title instead of below it */
+@media (min-width: 600px) {
+  .top { flex-wrap: nowrap; align-items: flex-start; }
+  .brand { flex: 1; min-width: 0; }
+  .actions { flex: none; display: grid; grid-template-columns: auto auto; }
+  .actions #todayBtn { grid-column: 1 / -1; }
+}
 .btn {
   border: 0; border-radius: 999px; padding: 14px 22px; font-weight: 700; font-size: 1.05rem;
   background: var(--surface-2); color: var(--text);
