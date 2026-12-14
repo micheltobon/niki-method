@@ -7,6 +7,12 @@
 */
 window.CHANGELOG = [
   {
+    version: "1.5", date: "2026-12", items: [
+      "New Free workout block after the finisher (Tue–Fri): 2 exercises of your choice, 3 supersets, with the week’s reps and rest",
+      "Turn it off in Settings → Workout",
+    ],
+  },
+  {
     version: "1.4", date: "2026-12", items: [
       "New Settings: set your own rest times, change time, countdown and cool-down stretch",
       "Sound volume, a vibration switch and spoken voice cues",

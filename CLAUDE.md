@@ -46,6 +46,7 @@ The sheet's "5×4" means **5 reps × 4 sets**. The block works like this:
 `dayBlocks(d)` builds a day's blocks from the untouched program data each time the day sheet or player opens, using the current settings. `rebuildBlocks()` redoes it when a timer setting changes mid-workout, without swapping out the block in progress.
 - **Change between exercises** (`timers.changeSecs`, default 5 s): `withChanges()` inserts `["Change", secs, "change"]` between two back-to-back `work` intervals. The time comes out of the block's rest, so the round length stays the same. Example: 20 L + 20 R + 20 rest becomes 20 L + 5 change + 20 R + 15 rest. A change has its own sound, a lavender color, and "Get ready: <next>" in large type.
 - **Cool-down stretch** (`stretchBlock()`, kind `timer`, `timers.stretchSecs` = Off / 3 / 5 / 8 / 10 min, default 5) is appended to every day. It chimes each minute (`timers.stretchChime`) and has an "End early" button. The day is checked off when "Finish workout" is tapped on the last block (the last strength block when the stretch is Off).
+- **Free workout** (`freeBlock()`, `workout.freeWorkout`, default on): a `sets` block added after the finisher on Tue–Fri (not Saturday's express class). Two unnamed exercises ("Exercise 1 / 2") as a superset, 3 sets, with the reps and rest of that day's main lift (5/6/8/10 by week; custom main rest applies). No weight boxes and no image search (`free: true`).
 - **Rest between sets:** `restFor(b)` uses the custom `timers.mainRest` or `timers.accRest` when set, otherwise the block's `rest`. An accessory is a `sets` block with `restSuggested: true` or a label starting with "Accessory"; every other `sets` block is a main lift. The player's −15/+15 buttons change only the current rest.
 - **4-week restart:** `repeatCycles()` repeats the newest program every 4 weeks after it ends, starting the next Tuesday as W1. Each cycle is named after the month most of its days fall in: Sep 29 – Oct 24, 2026 = "October 2026". Cycles appear once they are within 28 days. Adding a real new month to `programs.js` supersedes the repeats automatically.
 
@@ -71,7 +72,7 @@ A modal opened from the landing page (Settings button) and from the player's gea
 { "v": 1,
   "timers": { "mainRest": null, "accRest": null, "changeSecs": 5, "countdownSecs": 3, "stretchSecs": 300, "stretchChime": true },
   "sound": { "on": true, "volume": 0.8, "vibrate": true, "voice": false },
-  "workout": { "units": "lb", "logWeights": true, "showNotes": true, "autoAdvance": false } }
+  "workout": { "units": "lb", "logWeights": true, "showNotes": true, "autoAdvance": false, "freeWorkout": true } }
 ```
 - `null` rest means "use the program rest". Custom rest is 15 s – 5:00 in 15 s steps.
 - **Code:** `cfg` holds the current values; `settings.get(path)`, `settings.set("group.key", value)` (validated against `SETTINGS_VALID`, saved, then `settings.onChange` listeners run). Loading merges stored values over `SETTINGS_DEFAULTS` and ignores unknown or invalid ones, so new settings get their defaults automatically.
@@ -114,6 +115,7 @@ Convert the new PDF into a new `PROGRAMS` entry in `programs.js`, using the same
   - 4-week repeat
   - exercise image search in the player
   - Settings modal (v1.4) and About/changelog
+  - Free workout block (v1.5)
   - erg POC split out into its own page
   - Row House branding removed
 - **Next:** Michel tests the erg POC on his PM5 (checklist in `ERG-PLAN.md`), then the protocol gets fixed.

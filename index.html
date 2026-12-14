@@ -460,7 +460,7 @@ const oneOf = (...xs) => (v) => xs.includes(v);
 const SETTINGS_DEFAULTS = {
   timers: { mainRest: null, accRest: null, changeSecs: 5, countdownSecs: 3, stretchSecs: 300, stretchChime: true },
   sound: { on: true, volume: 0.8, vibrate: true, voice: false },
-  workout: { units: "lb", logWeights: true, showNotes: true, autoAdvance: false },
+  workout: { units: "lb", logWeights: true, showNotes: true, autoAdvance: false, freeWorkout: true },
 };
 const SETTINGS_VALID = {
   timers: {
@@ -469,7 +469,7 @@ const SETTINGS_VALID = {
     countdownSecs: oneOf(0, 3, 5), stretchSecs: oneOf(0, 180, 300, 480, 600), stretchChime: isBool,
   },
   sound: { on: isBool, volume: (v) => typeof v === "number" && v >= 0 && v <= 1, vibrate: isBool, voice: isBool },
-  workout: { units: oneOf("lb", "kg"), logWeights: isBool, showNotes: isBool, autoAdvance: isBool },
+  workout: { units: oneOf("lb", "kg"), logWeights: isBool, showNotes: isBool, autoAdvance: isBool, freeWorkout: isBool },
 };
 const cfg = JSON.parse(JSON.stringify(SETTINGS_DEFAULTS));
 (function loadSettings() {
@@ -590,8 +590,24 @@ const stretchBlock = () => ({
   text: "Stretch the muscles you trained today. Hold each stretch 30–45 s and breathe." +
     (cfg.timers.stretchChime ? " A soft chime plays every minute as a cue to switch stretches." : ""),
 });
+// Free workout (workout.freeWorkout) after the finisher, Tue–Fri: 2 unnamed exercises
+// as a superset, 3 sets. Reps and rest follow the day's main lift (5/6/8/10 reps by week).
+function freeBlock(d) {
+  const dow = parseDate(d.date).getDay();
+  if (dow < 2 || dow > 5) return null;
+  const main = d.blocks.find((b) => b.kind === "sets" && !isAccessory(b));
+  const reps = main && parseInt(main.reps, 10);
+  if (!reps) return null;
+  return {
+    kind: "sets", label: "Free workout", note: "Superset", free: true,
+    movements: [{ name: "Exercise 1", detail: `${reps} reps` }, { name: "Exercise 2", detail: `${reps} reps` }],
+    sets: 3, reps: `${reps} reps each`, load: "Your choice", rest: main.rest,
+  };
+}
 function dayBlocks(d) {
   const blocks = d.blocks.map((b) => b.kind === "intervals" ? { ...b, intervals: withChanges(b.intervals, cfg.timers.changeSecs) } : b);
+  const free = cfg.workout.freeWorkout && freeBlock(d);
+  if (free) blocks.push(free);
   if (cfg.timers.stretchSecs) blocks.push(stretchBlock());
   return blocks;
 }
@@ -896,13 +912,15 @@ $("pNotes").onclick = openNotes;
 $("notesClose").onclick = closeNotes;
 $("notesPanel").addEventListener("click", (e) => { if (e.target.id === "notesPanel") closeNotes(); });
 
-// Rebuild the open day's blocks after a timer setting changes. The block you're
-// on is never swapped out mid-run, and switching the stretch off while you're
-// stretching keeps that stretch.
+// Rebuild the open day's blocks after a setting that shapes them changes. The block
+// you're on is never swapped out mid-run, and switching off the block you're in
+// (free workout or stretch) keeps it until you move on.
 function rebuildBlocks() {
   const nb = dayBlocks(P.day);
   if (P.bi >= nb.length) nb.push(P.block);
-  else if (P.phase !== "ready") nb[P.bi] = P.block;
+  else if (P.phase !== "ready" || P.set > 0) {   // started: between sets counts too
+    if (nb[P.bi]?.label === P.block.label) nb[P.bi] = P.block; else nb.splice(P.bi, 0, P.block);
+  }
   P.blocks = nb; P.block = nb[P.bi];
 }
 
@@ -1107,7 +1125,7 @@ function render() {
 
   /* ---- sets ---- */
   if (b.kind === "sets") {
-    const moves = b.movements.map((m, i) => `${i ? '<p class="plus">then</p>' : ""}<p class="pmove">${esc(m.name)} ${lookLink(m.name)}<small>${esc(m.detail || "")}</small></p>`).join("");
+    const moves = b.movements.map((m, i) => `${i ? '<p class="plus">then</p>' : ""}<p class="pmove">${esc(m.name)}${b.free ? "" : ` ${lookLink(m.name)}`}<small>${esc(m.detail || "")}</small></p>`).join("");
     const wInputs = !cfg.workout.logWeights ? "" : b.movements.filter((m) => m.weight).map((m) => {
       const key = slug(m.name), entry = weights[key]?.[dayKey(d)], cur = wVal(entry), lw = lastWeight(key);
       const unit = cur !== "" ? wUnit(entry) : cfg.workout.units;   // a saved value keeps its own unit
@@ -1306,7 +1324,9 @@ function workoutHtml() {
     srow("Log weights", "Off hides the weight boxes in the player. Logged weights are kept.", switchCtl("workout.logWeights", "Log weights"), true) +
     srow("Coach notes in player", "Shows a Notes button in the player’s top bar with the day’s coach notes.", switchCtl("workout.showNotes", "Coach notes in player"), true) +
     srow("Auto-advance to next block", "When a block is done, moves on after 10 s. Tap the button to stay. Never skips past the end of the workout.",
-      switchCtl("workout.autoAdvance", "Auto-advance to next block"), true);
+      switchCtl("workout.autoAdvance", "Auto-advance to next block"), true) +
+    srow("Free workout", "Adds a block after the finisher, Tue–Fri: 2 exercises of your choice as a superset, 3 sets, with the week’s main lift reps and rest.",
+      switchCtl("workout.freeWorkout", "Free workout"), true);
 }
 function aboutHtml() {
   if (!CHANGELOG.length) return `<p class="about-ver">Strength Workout</p><p class="about-upd">No changelog available.</p>`;
@@ -1399,7 +1419,7 @@ $("setPanel").addEventListener("input", (e) => {
 settings.onChange((path) => {
   if (path === "sound.on") syncSound();
   if (!$("player").classList.contains("open") || !P.day) return;
-  if (["timers.changeSecs", "timers.stretchSecs", "timers.stretchChime"].includes(path)) rebuildBlocks();
+  if (["timers.changeSecs", "timers.stretchSecs", "timers.stretchChime", "workout.freeWorkout"].includes(path)) rebuildBlocks();
   if (path === "workout.showNotes") { syncNotes(); if (!cfg.workout.showNotes) closeNotes(); }
   if (P.phase !== "countdown") render();
 });
