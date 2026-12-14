@@ -6,6 +6,7 @@ A monthly workout calendar with a full-screen workout player: set counter, rest 
 ## Files
 - `index.html` – the app
 - `programs.js` – the workout data (one entry per month)
+- `changelog.js` – the list of changes shown in Settings → About
 - `sw.js`, `manifest.webmanifest`, `icons/` – make it an installable offline app
 - `erg.html` – standalone Concept2 PM5 Bluetooth proof of concept (see `ERG-PLAN.md`)
 
@@ -34,7 +35,9 @@ After the first visit it works with no internet.
 
 ## Tips
 - iPhone: sounds follow the ring/silent switch. Keep the ringer on to hear the beeps.
-- Weights and completed days are saved on each person's own device only.
+- Weights, completed days and settings are saved on each person's own device only.
+- **Settings** (top of the page, or the gear in the workout): your own rest times, change time,
+  countdown, cool-down length, volume, voice cues, kg or lb, and more.
 - Test another date by adding `?today=2026-09-22` to the address.
 
 ## Adding next month

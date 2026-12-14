@@ -1,9 +1,9 @@
 /* Offline support. Serves cached files instantly and refreshes them in the
    background, so an updated programs.js shows up on the next launch.
    Bump VERSION if you ever want to force everyone onto fresh files. */
-const VERSION = "strength-v3";
+const VERSION = "strength-1.4";   // "strength-" + CHANGELOG[0].version in changelog.js
 const FILES = [
-  "./", "./index.html", "./programs.js", "./manifest.webmanifest",
+  "./", "./index.html", "./programs.js", "./changelog.js", "./manifest.webmanifest",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png",
 ];
 

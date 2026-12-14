@@ -261,6 +261,87 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--work); outl
 .ivl div.change { color: var(--change); font-size: clamp(.95rem, 2.2vh, 1.25rem); padding: 6px 14px; }
 .ivl div.cur { outline: 3px solid var(--accent); }
 
+/* ---------------- Settings ---------------- */
+.btn-icon { display: inline-flex; align-items: center; gap: 8px; position: relative; }
+.btn-icon svg, .icon-btn svg { width: 1.2em; height: 1.2em; flex: none; }
+.new-dot { position: absolute; top: 6px; right: 6px; width: 11px; height: 11px; border-radius: 50%; background: var(--work); box-shadow: 0 0 0 2px var(--bg); }
+.icon-btn { position: relative; }
+.setwrap { z-index: 30; align-items: center; }
+.setm {
+  background: var(--surface); width: 100%; max-width: 760px; height: min(640px, 88dvh);
+  border-radius: var(--radius-lg); display: flex; flex-direction: column; overflow: hidden;
+}
+.set-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 16px 12px 20px; border-bottom: 1px solid var(--line); }
+.set-head h2 { margin: 0; font-size: 1.6rem; }
+.set-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 200px minmax(0, 1fr); }
+.set-tabs { display: flex; flex-direction: column; gap: 4px; padding: 12px 10px; border-right: 1px solid var(--line); overflow: auto; }
+.set-tab {
+  display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 12px; border: 0; border-radius: var(--radius-sm);
+  background: none; color: var(--muted); font-weight: 700; font-size: 1.05rem; text-align: left;
+}
+.set-tab[aria-selected="true"] { background: var(--surface-2); color: var(--text); box-shadow: inset 3px 0 0 var(--work); }
+.set-tab .ic { font-size: 1.3rem; line-height: 1; }
+.set-tab .short { display: none; }
+.set-panel { overflow: auto; padding: 8px 20px calc(env(safe-area-inset-bottom, 0px) + 20px); }
+.set-panel:focus-visible { outline: 3px solid var(--work); outline-offset: -3px; }
+.srow { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.srow .lbl { font-weight: 700; font-size: 1.1rem; margin: 0; }
+.srow .desc { color: var(--muted); font-size: .92rem; margin: 2px 0 0; }
+.srow .ctl { margin-top: 10px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.srow.inline { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.srow.inline .ctl { margin-top: 0; flex: none; }
+.sstep { display: inline-flex; align-items: center; gap: 10px; background: var(--bg); border-radius: 999px; padding: 4px; }
+.sstep button { width: 48px; height: 48px; border-radius: 50%; border: 0; background: var(--surface-2); font-size: 1.5rem; font-weight: 700; }
+.sstep button[disabled] { opacity: .35; cursor: default; }
+.sstep .val { min-width: 5.5ch; text-align: center; font-size: 1.5rem; font-weight: 800; }
+.sstep .val.prog { font-size: 1rem; font-weight: 600; color: var(--muted); min-width: 8ch; }
+.linkbtn { background: none; border: 0; padding: 12px 4px; color: var(--rest); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; min-height: 48px; }
+.linkbtn.danger { color: var(--danger); }
+.seg { display: inline-flex; background: var(--bg); border-radius: 999px; padding: 4px; gap: 4px; flex-wrap: wrap; }
+.seg button { min-height: 48px; min-width: 64px; padding: 0 16px; border: 0; border-radius: 999px; background: none; color: var(--muted); font-weight: 700; }
+.seg button[aria-checked="true"] { background: var(--work); color: var(--ink-on-work); }
+.switch { width: 64px; height: 48px; border: 0; background: none; padding: 0; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.switch i { position: relative; display: block; width: 56px; height: 32px; border-radius: 999px; background: var(--line); transition: background .15s; }
+.switch i::after { content: ""; position: absolute; top: 4px; left: 4px; width: 24px; height: 24px; border-radius: 50%; background: var(--text); transition: transform .15s; }
+.switch[aria-checked="true"] i { background: var(--done); }
+.switch[aria-checked="true"] i::after { transform: translateX(24px); background: #0d2414; }
+.switch[disabled] { opacity: .35; cursor: default; }
+.slider { display: flex; align-items: center; gap: 14px; width: 100%; }
+.slider input { flex: 1; min-width: 0; height: 48px; accent-color: var(--work); }
+.slider output { min-width: 4ch; text-align: right; font-weight: 800; font-size: 1.3rem; }
+.set-foot { padding: 14px 0 0; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; color: var(--muted); }
+.about-ver { font-size: 2rem; font-weight: 800; margin: 16px 0 2px; line-height: 1.1; }
+.about-upd { color: var(--muted); margin: 0 0 8px; }
+.chg { border-top: 1px solid var(--line); padding: 14px 0; }
+.chg h4 { margin: 0; font-size: 1.1rem; }
+.chg h4 span { color: var(--muted); font-weight: 500; margin-left: 6px; }
+.chg ul { margin: 6px 0 0; padding-left: 1.2em; }
+.chg li { margin: 3px 0; }
+@media (max-width: 599px) {
+  .setwrap { align-items: stretch; }
+  .setm { max-width: none; height: 100dvh; border-radius: 0; padding-top: env(safe-area-inset-top, 0px); }
+  .set-body { grid-template-columns: 96px minmax(0, 1fr); }
+  .set-tabs { padding: 10px 6px; }
+  .set-tab { flex-direction: column; justify-content: center; gap: 4px; padding: 10px 4px; font-size: .85rem; text-align: center; min-height: 72px; }
+  .set-tab[aria-selected="true"] { box-shadow: inset 0 -3px 0 var(--work); }
+  .set-tab .long { display: none; }
+  .set-tab .short { display: block; }
+  .set-panel { padding: 4px 14px calc(env(safe-area-inset-bottom, 0px) + 20px); }
+  .srow.inline { align-items: flex-start; }
+}
+
+/* coach notes over the player */
+.pover {
+  position: absolute; inset: 0; z-index: 4; background: rgba(4, 10, 16, .8);
+  display: flex; align-items: center; justify-content: center; padding: 16px;
+}
+.pover .card {
+  background: var(--surface); border-radius: var(--radius-lg); padding: 20px; max-width: 680px; width: 100%; max-height: 90%; overflow: auto;
+  font-size: clamp(1.05rem, 2.6vh, 1.4rem); line-height: 1.5;
+}
+.pover .card h3 { margin: 0; font-size: 1.4rem; }
+.pover .card p { color: var(--text); margin: 10px 0 0; }
+
 .toast {
   position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 24px); transform: translateX(-50%);
   background: var(--surface-2); color: var(--text); padding: 14px 18px; border-radius: 14px; z-index: 40;
@@ -291,6 +372,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--work); outl
       </div>
     </div>
     <div class="actions">
+      <button class="btn btn-ghost btn-icon" id="setBtn" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#gear"/></svg>Settings<span class="new-dot" data-newdot hidden></span></button>
       <button class="btn btn-ghost" id="fsBtn" title="Full screen and keep the screen on">Full screen</button>
       <button class="btn btn-primary btn-lg" id="todayBtn">Today’s workout</button>
     </div>
@@ -315,17 +397,41 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--work); outl
       <div><b id="pDay"></b><span id="pStep"></span></div>
       <div class="segs" id="pSegs"></div>
     </div>
+    <button class="icon-btn" id="pNotes" title="Coach notes" hidden>Notes</button>
     <button class="icon-btn" id="pSound" aria-label="Sound on" title="Sound">🔊</button>
+    <button class="icon-btn" id="pSet" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#gear"/></svg><span class="new-dot" data-newdot hidden></span></button>
     <button class="icon-btn" id="pFs" aria-label="Full screen" title="Full screen">⛶</button>
   </div>
   <div class="pmain" id="pMain"></div>
   <div class="pctl" id="pCtl"></div>
   <div class="countdown" id="countdown" aria-live="assertive"><div class="n" id="cdNum">3</div><p id="cdLabel"></p></div>
+  <div class="pover" id="notesPanel" role="dialog" aria-modal="true" aria-labelledby="notesTitle" hidden>
+    <div class="card">
+      <div class="sheet-head"><h3 id="notesTitle">Coach notes</h3><button class="x" id="notesClose" aria-label="Close notes">✕</button></div>
+      <p id="notesText"></p>
+    </div>
+  </div>
 </section>
+
+<!-- Settings -->
+<div class="overlay setwrap" id="setWrap" aria-hidden="true">
+  <div class="setm" role="dialog" aria-modal="true" aria-labelledby="setTitle" id="setModal">
+    <div class="set-head"><h2 id="setTitle">Settings</h2><button class="x" id="setClose" aria-label="Close settings">✕</button></div>
+    <div class="set-body">
+      <div class="set-tabs" id="setTabs" role="tablist" aria-orientation="vertical" aria-label="Settings sections"></div>
+      <div class="set-panel" id="setPanel" role="tabpanel" tabindex="0"></div>
+    </div>
+  </div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+</svg>
 
 <div class="toast" id="toast" role="status"></div>
 
 <script src="programs.js"></script>
+<script src="changelog.js"></script>
 <script>
 (() => {
 "use strict";
@@ -340,9 +446,54 @@ const store = {
     try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) { /* storage unavailable */ }
   },
 };
-let weights = store.get("rh.weights", {});   // { movementKey: { dayId: "35" } }
+let weights = store.get("rh.weights", {});   // { movementKey: { dayId: "35" (lb) | { w: "35", u: "kg" } } }
 let doneDays = store.get("rh.done", {});     // { dayId: true }
-let soundOn = store.get("rh.sound", true);
+
+/* ============ settings (rh.settings) ============
+   Defaults merged with what's stored, so settings added later get their
+   defaults automatically. Unknown or invalid values are ignored. */
+const isBool = (v) => typeof v === "boolean";
+const isRest = (v) => v === null || (Number.isInteger(v) && v >= 15 && v <= 300);
+const oneOf = (...xs) => (v) => xs.includes(v);
+const SETTINGS_DEFAULTS = {
+  timers: { mainRest: null, accRest: null, changeSecs: 5, countdownSecs: 3, stretchSecs: 300, stretchChime: true },
+  sound: { on: true, volume: 0.8, vibrate: true, voice: false },
+  workout: { units: "lb", logWeights: true, showNotes: true, autoAdvance: false },
+};
+const SETTINGS_VALID = {
+  timers: {
+    mainRest: isRest, accRest: isRest,
+    changeSecs: (v) => Number.isInteger(v) && v >= 3 && v <= 10,
+    countdownSecs: oneOf(0, 3, 5), stretchSecs: oneOf(0, 180, 300), stretchChime: isBool,
+  },
+  sound: { on: isBool, volume: (v) => typeof v === "number" && v >= 0 && v <= 1, vibrate: isBool, voice: isBool },
+  workout: { units: oneOf("lb", "kg"), logWeights: isBool, showNotes: isBool, autoAdvance: isBool },
+};
+const cfg = JSON.parse(JSON.stringify(SETTINGS_DEFAULTS));
+(function loadSettings() {
+  const raw = store.get("rh.settings", null);
+  if (raw && typeof raw === "object") {
+    for (const g in SETTINGS_VALID) for (const k in SETTINGS_VALID[g]) {
+      const v = raw[g]?.[k];
+      if (v !== undefined && SETTINGS_VALID[g][k](v)) cfg[g][k] = v;
+    }
+    return;
+  }
+  const oldSound = store.get("rh.sound", null);   // before settings existed
+  if (isBool(oldSound)) { cfg.sound.on = oldSound; store.set("rh.settings", { v: 1, ...cfg }); }
+})();
+const settings = {
+  listeners: [],
+  get(path) { if (!path) return cfg; const [g, k] = path.split("."); return cfg[g][k]; },
+  set(path, value) {
+    const [g, k] = path.split(".");
+    if (!SETTINGS_VALID[g]?.[k]?.(value) || cfg[g][k] === value) return;
+    cfg[g][k] = value;
+    store.set("rh.settings", { v: 1, ...cfg });
+    this.listeners.forEach((fn) => fn(path, value));
+  },
+  onChange(fn) { this.listeners.push(fn); },
+};
 
 /* ============ helpers ============ */
 const $ = (id) => document.getElementById(id);
@@ -410,37 +561,60 @@ const ALL_DAYS = PROGRAMS.flatMap((p) => p.days);
 const dayById = Object.fromEntries(ALL_DAYS.map((d) => [d.id + "@" + d.date, d]));
 const dayKey = (d) => d.id + "@" + d.date;
 
-/* ============ workout rules applied to every month ============ */
-const CHANGE_SECS = 5;      // pause between exercises / sides in timed blocks
-const STRETCH_SECS = 300;   // cool-down after every workout
-// Insert a 5 s "Change" between back-to-back exercises. The time comes out of
-// the block's rest, so 20 L + 20 R + 20 rest becomes 20 L + 5 change + 20 R + 15 rest.
-function withChanges(list) {
+/* ============ workout rules applied to every month ============
+   Applied when a day sheet or the player opens, using the current settings.
+   The program data in programs.js is never changed. */
+// Insert a "Change" (timers.changeSecs, default 5 s) between back-to-back exercises.
+// The time comes out of the block's rest, so 20 L + 20 R + 20 rest becomes 20 L + 5 change + 20 R + 15 rest.
+function withChanges(list, secs) {
   if (list.some((x) => x[2] === "change")) return list;
   const out = [];
   let added = 0;
   list.forEach((iv, i) => {
     const prev = list[i - 1];
-    if (prev && prev[2] === "work" && iv[2] === "work") { out.push(["Change", CHANGE_SECS, "change"]); added++; }
+    if (prev && prev[2] === "work" && iv[2] === "work") { out.push(["Change", secs, "change"]); added++; }
     out.push(iv.slice());
   });
   const restIdx = out.map((x) => x[2]).lastIndexOf("rest");
   if (restIdx >= 0) {
-    out[restIdx][1] = Math.max(0, out[restIdx][1] - added * CHANGE_SECS);
+    out[restIdx][1] = Math.max(0, out[restIdx][1] - added * secs);
     if (out[restIdx][1] === 0) out.splice(restIdx, 1);
   }
   return out;
 }
-const STRETCH_BLOCK = {
-  kind: "timer", label: "Cool-down stretch", duration: STRETCH_SECS,
-  text: "Stretch the muscles you trained today. Hold each stretch 30–45 s and breathe. A soft chime plays every minute as a cue to switch stretches.",
-};
-ALL_DAYS.forEach((d) => {
-  if (d._prepared) return;
-  d.blocks = d.blocks.map((b) => b.kind === "intervals" ? { ...b, intervals: withChanges(b.intervals) } : b);
-  d.blocks.push(STRETCH_BLOCK);
-  d._prepared = true;
+// Cool-down stretch (timers.stretchSecs) appended to every day, unless it's set to Off.
+const stretchBlock = () => ({
+  kind: "timer", label: "Cool-down stretch", duration: cfg.timers.stretchSecs,
+  text: "Stretch the muscles you trained today. Hold each stretch 30–45 s and breathe." +
+    (cfg.timers.stretchChime ? " A soft chime plays every minute as a cue to switch stretches." : ""),
 });
+function dayBlocks(d) {
+  const blocks = d.blocks.map((b) => b.kind === "intervals" ? { ...b, intervals: withChanges(b.intervals, cfg.timers.changeSecs) } : b);
+  if (cfg.timers.stretchSecs) blocks.push(stretchBlock());
+  return blocks;
+}
+
+/* rest between sets: a custom main or accessory rest from settings, else the program's */
+const isAccessory = (b) => !!b.restSuggested || /^accessory/i.test(b.label);
+function restFor(b) {
+  const custom = isAccessory(b) ? cfg.timers.accRest : cfg.timers.mainRest;
+  return { secs: custom ?? b.rest, custom: custom != null };
+}
+// The day the settings refer to: the open workout, else today or the next class.
+const refDay = () => (P.day && $("player").classList.contains("open") ? P.day : null)
+  || ALL_DAYS.find((d) => d.date >= TODAY) || ALL_DAYS[ALL_DAYS.length - 1];
+// Program rest by week for main lifts or accessories, from the program that holds refDay().
+function programRests(acc) {
+  const ref = refDay(), prog = ref && PROGRAMS.find((p) => p.days.includes(ref));
+  const byWeek = {};
+  (prog ? prog.days : []).forEach((d) => d.blocks.forEach((b) => {
+    const w = +d.id.match(/^W(\d+)/)[1];
+    if (b.kind === "sets" && isAccessory(b) === acc && byWeek[w] == null) byWeek[w] = b.rest;
+  }));
+  const weeks = Object.keys(byWeek).map(Number).sort((a, b) => a - b);
+  const current = ref && byWeek[+ref.id.match(/^W(\d+)/)[1]];
+  return { list: weeks.map((w) => byWeek[w]), current: current ?? (acc ? 45 : 90) };
+}
 
 // show the cycle that includes today, or the next one coming up
 let progIdx = PROGRAMS.findIndex((p) => lastDate(p) >= TODAY);
@@ -461,18 +635,37 @@ function audio() {
   return actx;
 }
 function tone(freq, dur, when = 0, vol = 0.35, type = "triangle") {
-  if (!soundOn) return;
+  if (!cfg.sound.on) return;
+  const peak = vol * cfg.sound.volume;
+  if (peak < 0.0002) return;   // exponential ramps can't reach 0
   const c = audio(); if (!c) return;
   const t = c.currentTime + when + 0.01;
   const o = c.createOscillator(), g = c.createGain();
   o.type = type; o.frequency.setValueAtTime(freq, t);
   g.gain.setValueAtTime(0.0001, t);
-  g.gain.exponentialRampToValueAtTime(vol, t + 0.012);
+  g.gain.exponentialRampToValueAtTime(peak, t + 0.012);
   g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
   o.connect(g); g.connect(c.destination);
   o.start(t); o.stop(t + dur + 0.05);
 }
-const buzz = (p) => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
+const canVibrate = "vibrate" in navigator;
+const buzz = (p) => { if (!cfg.sound.vibrate) return; try { canVibrate && navigator.vibrate(p); } catch (e) {} };
+/* spoken cues (browser speech, works offline) */
+const canSpeak = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+function say(text) {
+  if (!canSpeak || !cfg.sound.on || !cfg.sound.voice || cfg.sound.volume === 0) return;
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.volume = cfg.sound.volume; u.rate = 1.05;
+    speechSynthesis.speak(u);
+  } catch (e) { /* unsupported */ }
+}
+// iPhone only lets speech start from a tap; speaking once on the first tap unlocks it for timers later.
+document.addEventListener("pointerdown", () => {
+  if (!canSpeak) return;
+  try { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u); } catch (e) {}
+}, { once: true, capture: true });
 const SFX = {
   tick() { tone(880, 0.14); buzz(40); },
   go() { tone(1320, 0.18); tone(1760, 0.45, 0.18, 0.4); buzz([80, 60, 160]); },
@@ -592,8 +785,12 @@ $("todayBtn").onclick = () => {
 };
 
 /* ============ day sheet ============ */
+function restText(b, short) {
+  const r = restFor(b);
+  return fmtRest(r.secs) + (r.custom ? (short ? " custom" : " (custom)") : b.restSuggested ? (short ? " suggested" : " (suggested)") : "");
+}
 function prescription(b) {
-  if (b.kind === "sets") return `${b.sets} sets · ${esc(b.reps)} · ${esc(b.load)} · rest ${fmtRest(b.rest)}${b.restSuggested ? " (suggested)" : ""}`;
+  if (b.kind === "sets") return `${b.sets} sets · ${esc(b.reps)} · ${esc(b.load)} · rest ${restText(b)}`;
   if (b.kind === "intervals") {
     const secs = b.intervals.reduce((a, x) => a + x[1], 0) * b.rounds - (b.intervals.at(-1)[2] === "rest" ? b.intervals.at(-1)[1] : 0);
     return `${b.rounds} rounds · about ${fmtRest(secs)}`;
@@ -610,17 +807,17 @@ function blockMoves(b) {
   return b.movements.map((m) => `<p class="mv">${esc(m.name)}<small>${esc(m.detail || "")}</small></p>`).join("");
 }
 function openSheet(d) {
-  const s = $("sheet");
+  const s = $("sheet"), blocks = dayBlocks(d);
   s.innerHTML = `
     <div class="sheet-head">
       <div><h2 id="sheetTitle">${esc(fmtLong(d.date))}</h2><p class="sub">${esc(d.id)} · ${esc(d.pattern)}</p></div>
       <button class="x" id="sheetClose" aria-label="Close">✕</button>
     </div>
     <div class="start-row"><button class="btn btn-primary btn-lg" id="sheetStart">${doneDays[dayKey(d)] ? "Do it again" : "Start workout"}</button></div>
-    ${d.blocks.map((b, i) => `
+    ${blocks.map((b, i) => `
       <div class="blk">
         <div class="blk-h"><h3>${esc(b.label)}${b.note ? ` <span style="color:var(--muted);font-weight:400">· ${esc(b.note)}</span>` : ""}</h3>
-        ${d.blocks.length > 1 ? `<button data-start="${i}">Start here</button>` : ""}</div>
+        ${blocks.length > 1 ? `<button data-start="${i}">Start here</button>` : ""}</div>
         ${blockMoves(b)}
         ${prescription(b) ? `<p class="presc">${prescription(b)}</p>` : ""}
       </div>`).join("")}
@@ -646,11 +843,15 @@ const P = {
   end: 0, dur: 0, remain: 0, lastWhole: null,
   restOverride: null,
   after: null,        // what to do when the countdown finishes
+  blocks: [],         // dayBlocks(day): the day's blocks with changes + stretch
+  autoEnd: null,      // auto-advance deadline (performance.now() ms)
+  autoCancelled: false,
 };
 let loop = null;
 
 function openPlayer(d, bi) {
-  P.day = d;
+  P.day = d; P.blocks = dayBlocks(d);
+  syncNotes();
   $("player").classList.add("open");
   document.body.style.overflow = "hidden";
   keepAwake(true);
@@ -661,6 +862,7 @@ function closePlayer() {
   if (["running", "rest", "countdown"].includes(P.phase) && !confirm("Stop this workout? Your timer will reset.")) return;
   $("player").classList.remove("open");
   $("countdown").classList.remove("show");
+  closeNotes(); P.autoEnd = null;
   document.body.style.overflow = "";
   clearInterval(loop); loop = null;
   if (!fsEl()) keepAwake(false);
@@ -668,19 +870,45 @@ function closePlayer() {
 }
 $("pClose").onclick = closePlayer;
 $("pSound").onclick = () => {
-  soundOn = !soundOn; store.set("rh.sound", soundOn);
-  syncSound(); if (soundOn) { audio(); tone(1000, 0.12); }
+  settings.set("sound.on", !cfg.sound.on);
+  if (cfg.sound.on) { audio(); tone(1000, 0.12); }
 };
 function syncSound() {
-  $("pSound").textContent = soundOn ? "🔊" : "🔇";
-  $("pSound").setAttribute("aria-label", soundOn ? "Sound on" : "Sound off");
+  $("pSound").textContent = cfg.sound.on ? "🔊" : "🔇";
+  $("pSound").setAttribute("aria-label", cfg.sound.on ? "Sound on" : "Sound off");
 }
 syncSound();
 
+/* coach notes over the player (workout.showNotes) */
+function syncNotes() { $("pNotes").hidden = !(cfg.workout.showNotes && P.day && P.day.notes); }
+function openNotes() {
+  $("notesText").textContent = P.day.notes;
+  $("notesPanel").hidden = false; $("notesClose").focus();
+}
+function closeNotes() {
+  if ($("notesPanel").hidden) return;
+  $("notesPanel").hidden = true;
+  if ($("player").classList.contains("open") && !$("pNotes").hidden) $("pNotes").focus();
+}
+$("pNotes").onclick = openNotes;
+$("notesClose").onclick = closeNotes;
+$("notesPanel").addEventListener("click", (e) => { if (e.target.id === "notesPanel") closeNotes(); });
+
+// Rebuild the open day's blocks after a timer setting changes. The block you're
+// on is never swapped out mid-run, and switching the stretch off while you're
+// stretching keeps that stretch.
+function rebuildBlocks() {
+  const nb = dayBlocks(P.day);
+  if (P.bi >= nb.length) nb.push(P.block);
+  else if (P.phase !== "ready") nb[P.bi] = P.block;
+  P.blocks = nb; P.block = nb[P.bi];
+}
+
 function loadBlock(bi) {
-  P.bi = bi; P.block = P.day.blocks[bi];
+  P.bi = bi; P.block = P.blocks[bi];
   P.phase = "ready"; P.set = 0; P.round = 0; P.ii = 0; P.amrapCount = 0;
   P.rounds = P.block.rounds || 1; P.restOverride = null; P.lastWhole = null;
+  P.autoEnd = null; P.autoCancelled = false;
   $("countdown").classList.remove("show");
   render();
 }
@@ -693,6 +921,10 @@ function remaining() { return Math.max(0, (P.end - performance.now()) / 1000); }
 
 function tick() {
   if (!P.day) return;
+  if (P.autoEnd != null) {
+    if (performance.now() >= P.autoEnd) { nextBlock(); return; }
+    syncAuto();
+  }
   if (P.phase === "countdown") {
     const r = remaining(), whole = Math.ceil(r);
     if (whole !== P.lastWhole && whole > 0) { P.lastWhole = whole; showCount(whole); SFX.tick(); }
@@ -704,7 +936,7 @@ function tick() {
   if (whole !== P.lastWhole) {
     P.lastWhole = whole;
     if (whole > 0 && whole <= 3) SFX.tick();
-    else if (P.block.kind === "timer" && whole > 3 && whole < P.dur && whole % 60 === 0) SFX.chime();
+    else if (P.block.kind === "timer" && cfg.timers.stretchChime && whole > 3 && whole < P.dur && whole % 60 === 0) SFX.chime();
   }
   const num = $("tNum"), fill = $("tFill");
   if (num) num.textContent = fmtTime(r);
@@ -713,10 +945,12 @@ function tick() {
 }
 
 function countdownThen(label, fn) {
+  const secs = cfg.timers.countdownSecs;
+  if (!secs) { P.after = null; SFX.go(); fn(); return; }   // countdown Off: straight in
   P.phase = "countdown"; P.after = fn;
   $("cdLabel").textContent = label;
   $("countdown").classList.add("show");
-  startTimer(3); P.lastWhole = null;
+  startTimer(secs); P.lastWhole = null;
   tick();
 }
 function showCount(n) {
@@ -724,22 +958,25 @@ function showCount(n) {
   el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop");
 }
 
+function blockDone() { P.phase = "done"; SFX.done(); say("Block done"); render(); }
 function onTimerEnd() {
   const b = P.block;
   if (P.phase === "rest") {       // rest between sets is over
-    P.phase = "ready"; SFX.go(); render(); return;
+    P.phase = "ready"; SFX.go(); say(`Set ${P.set + 1} of ${b.sets}`); render(); return;
   }
-  if (b.kind === "amrap" || b.kind === "timer") { P.phase = "done"; SFX.done(); render(); return; }
+  if (b.kind === "amrap" || b.kind === "timer") return blockDone();
   if (b.kind === "intervals") {
     let ii = P.ii + 1, round = P.round;
     const lastRound = round === P.rounds - 1;
     // skip the trailing rest in the final round
     if (ii < b.intervals.length && lastRound && ii === b.intervals.length - 1 && b.intervals[ii][2] === "rest") ii = b.intervals.length;
     if (ii >= b.intervals.length) { ii = 0; round++; }
-    if (round >= P.rounds) { P.phase = "done"; SFX.done(); render(); return; }
+    if (round >= P.rounds) return blockDone();
     P.ii = ii; P.round = round;
-    const [, secs, type] = b.intervals[ii];
-    type === "rest" ? SFX.rest() : type === "change" ? SFX.change() : SFX.go();
+    const [name, secs, type] = b.intervals[ii];
+    if (type === "rest") { SFX.rest(); say("Rest"); }
+    else if (type === "change") { SFX.change(); say("Change"); }
+    else { SFX.go(); say(name); }
     startTimer(secs); render();
   }
 }
@@ -749,13 +986,13 @@ function setDone() {
   audio();
   const b = P.block;
   P.set = Math.min(b.sets, P.set + 1);
-  if (P.set >= b.sets) { P.phase = "done"; SFX.done(); render(); return; }
-  P.phase = "rest"; SFX.rest();
-  startTimer(P.restOverride ?? b.rest);
+  if (P.set >= b.sets) return blockDone();
+  P.phase = "rest"; SFX.rest(); say("Rest");
+  startTimer(P.restOverride ?? restFor(b).secs);
   render();
 }
 function undoSet() { if (P.set > 0) { P.set--; P.phase = "ready"; render(); } }
-function skipRest() { P.phase = "ready"; SFX.go(); render(); }
+function skipRest() { P.phase = "ready"; SFX.go(); say(`Set ${P.set + 1} of ${P.block.sets}`); render(); }
 function addRest(sec) {
   const r = remaining() + sec;
   if (r <= 1) return skipRest();
@@ -763,13 +1000,16 @@ function addRest(sec) {
 }
 function startIntervals() {
   audio();
-  countdownThen(P.block.intervals[0][0], () => {
+  const [first, , type] = P.block.intervals[0];
+  countdownThen(first, () => {
+    say(type === "work" ? first : "Go");
     P.phase = "running"; P.ii = 0; P.round = 0; startTimer(P.block.intervals[0][1]); render();
   });
 }
 function startAmrap() {
   audio();
   countdownThen(P.block.kind === "timer" ? P.block.label : P.block.movements.map((m) => m.name).join(" + "), () => {
+    say("Go");
     P.phase = "running"; P.amrapCount = 0; startTimer(P.block.duration); render();
   });
 }
@@ -781,23 +1021,50 @@ function resume() {
 }
 function nextBlock() {
   audio();
-  if (P.bi < P.day.blocks.length - 1) { loadBlock(P.bi + 1); return; }
+  P.autoEnd = null;
+  if (P.bi < P.blocks.length - 1) { loadBlock(P.bi + 1); return; }
   doneDays[dayKey(P.day)] = true; store.set("rh.done", doneDays);
-  P.phase = "finished"; SFX.done(); render();
+  P.phase = "finished"; SFX.done(); say("Workout complete"); render();
 }
 function prevBlock() { if (P.bi > 0) loadBlock(P.bi - 1); }
 
-/* --- weights --- */
+/* --- weights ---
+   Old entries are plain strings in lb; new ones are { w, u }. Stored values are never converted. */
+const wVal = (e) => e == null ? "" : typeof e === "object" ? String(e.w ?? "") : String(e);
+const wUnit = (e) => e && typeof e === "object" && e.u === "kg" ? "kg" : "lb";
 function lastWeight(key) {
   const rec = weights[key]; if (!rec) return null;
   const here = dayKey(P.day);
-  const entries = Object.entries(rec).filter(([k, v]) => k !== here && v !== "" && v != null)
-    .map(([k, v]) => ({ k, v, date: k.split("@")[1] || "" })).sort((a, b) => b.date.localeCompare(a.date));
+  const entries = Object.entries(rec).filter(([k, v]) => k !== here && wVal(v) !== "")
+    .map(([k, v]) => ({ k, v: wVal(v), u: wUnit(v), date: k.split("@")[1] || "" })).sort((a, b) => b.date.localeCompare(a.date));
   return entries[0] || null;
 }
-function saveWeight(key, val) {
-  (weights[key] = weights[key] || {})[dayKey(P.day)] = val;
+function saveWeight(key, val, unit) {
+  (weights[key] = weights[key] || {})[dayKey(P.day)] = val === "" ? "" : { w: val, u: unit };
   store.set("rh.weights", weights);
+}
+
+/* --- auto-advance (workout.autoAdvance) ---
+   When a block is done, the Next button counts down 10 s, then moves on.
+   Tapping it cancels. Never runs on the last block. */
+function wireNext(last) {
+  const btn = $("cNext");
+  if (!(cfg.workout.autoAdvance && !last && P.phase === "done" && !P.autoCancelled)) P.autoEnd = null;
+  else if (P.autoEnd == null) P.autoEnd = performance.now() + 10000;
+  btn.onclick = () => {
+    if (P.autoEnd != null) { P.autoEnd = null; P.autoCancelled = true; render(); }
+    else nextBlock();
+  };
+  syncAuto();
+}
+function syncAuto() {
+  const btn = $("cNext");
+  if (!btn || P.autoEnd == null) return;
+  const left = Math.max(1, Math.ceil((P.autoEnd - performance.now()) / 1000));
+  if (btn.dataset.left === String(left)) return;
+  btn.dataset.left = left;
+  btn.textContent = `Next block in ${left}…`;
+  btn.setAttribute("aria-label", `Next block in ${left} seconds. Tap to stay here.`);
 }
 
 /* --- render --- */
@@ -809,9 +1076,10 @@ function render() {
   pl.classList.toggle("is-done", P.phase === "done" || P.phase === "finished");
 
   $("pDay").textContent = `${d.id}`;
-  $("pStep").textContent = P.phase === "finished" ? "Complete" : `Block ${P.bi + 1} of ${d.blocks.length}`;
-  $("pSegs").innerHTML = d.blocks.map((_, i) => `<i class="${i < P.bi || P.phase === "finished" ? "on" : i === P.bi ? "cur" : ""}"></i>`).join("");
+  $("pStep").textContent = P.phase === "finished" ? "Complete" : `Block ${P.bi + 1} of ${P.blocks.length}`;
+  $("pSegs").innerHTML = P.blocks.map((_, i) => `<i class="${i < P.bi || P.phase === "finished" ? "on" : i === P.bi ? "cur" : ""}"></i>`).join("");
 
+  if (P.phase !== "done") { P.autoEnd = null; P.autoCancelled = false; }
   const main = $("pMain"), ctl = $("pCtl");
   main.classList.toggle("compact", P.phase === "rest");
 
@@ -824,8 +1092,8 @@ function render() {
   }
 
   const head = `<p class="plabel">${esc(b.label)}${b.note && b.kind !== "amrap" ? ` <span style="color:var(--muted);font-weight:500">· ${esc(b.note)}</span>` : ""}</p>`;
-  const last = P.bi === d.blocks.length - 1;
-  const nextLabel = last ? "Finish workout" : `Next: ${esc(d.blocks[P.bi + 1].label)}`;
+  const last = P.bi === P.blocks.length - 1;
+  const nextLabel = last ? "Finish workout" : `Next: ${esc(P.blocks[P.bi + 1].label)}`;
 
   /* ---- info ---- */
   if (b.kind === "info") {
@@ -838,24 +1106,24 @@ function render() {
   /* ---- sets ---- */
   if (b.kind === "sets") {
     const moves = b.movements.map((m, i) => `${i ? '<p class="plus">then</p>' : ""}<p class="pmove">${esc(m.name)} ${lookLink(m.name)}<small>${esc(m.detail || "")}</small></p>`).join("");
-    const restSec = P.restOverride ?? b.rest;
-    const wInputs = b.movements.filter((m) => m.weight).map((m) => {
-      const key = slug(m.name), cur = weights[key]?.[dayKey(d)] ?? "", lw = lastWeight(key);
+    const wInputs = !cfg.workout.logWeights ? "" : b.movements.filter((m) => m.weight).map((m) => {
+      const key = slug(m.name), entry = weights[key]?.[dayKey(d)], cur = wVal(entry), lw = lastWeight(key);
+      const unit = cur !== "" ? wUnit(entry) : cfg.workout.units;   // a saved value keeps its own unit
       return `<div class="wbox"><label for="w-${key}">${esc(m.name)}</label>
-        <div class="row"><input id="w-${key}" data-wkey="${key}" type="number" inputmode="decimal" min="0" step="0.5" value="${esc(cur)}" placeholder="${lw ? esc(lw.v) : "–"}"><span class="unit">lb</span></div>
-        <div class="last">${lw ? `Last: ${esc(lw.v)} lb (${esc(lw.k.split("@")[0])})` : "No weight logged yet"}</div></div>`;
+        <div class="row"><input id="w-${key}" data-wkey="${key}" data-unit="${unit}" type="number" inputmode="decimal" min="0" step="0.5" value="${esc(cur)}" placeholder="${lw ? esc(lw.v) : "–"}"><span class="unit">${unit}</span></div>
+        <div class="last">${lw ? `Last: ${esc(lw.v)} ${lw.u} (${esc(lw.k.split("@")[0])})` : "No weight logged yet"}</div></div>`;
     }).join("");
     const dots = Array.from({ length: b.sets }, (_, i) => `<i class="${i < P.set ? "done" : i === P.set && P.phase !== "done" ? "cur" : ""}"></i>`).join("");
     const setText = P.phase === "done" ? `All ${b.sets} sets done` : P.phase === "rest" ? `Set ${P.set} of ${b.sets} done` : `Set ${P.set + 1} of ${b.sets}`;
 
     main.innerHTML = head + `<div class="pmoves">${moves}</div>
-      <p class="ppresc">${esc(b.reps)} <span>·</span> ${esc(b.load)} <span>· rest ${fmtRest(restSec)}${b.restSuggested ? " suggested" : ""}</span></p>
+      <p class="ppresc">${esc(b.reps)} <span>·</span> ${esc(b.load)} <span>· rest ${restText(b, true)}</span></p>
       <div class="dots" aria-label="${esc(setText)}">${dots}<b>${esc(setText)}</b></div>
       ${wInputs ? `<div class="weights">${wInputs}</div>` : ""}
       ${P.phase === "rest" ? `<div class="timer"><p class="tlabel">Rest</p><p class="tnext">Up next: set ${P.set + 1} of ${b.sets}</p>
         <div class="tnum" id="tNum" aria-live="off">${fmtTime(remaining())}</div>
         <div class="track"><div class="fill" id="tFill"></div></div></div>` : ""}`;
-    main.querySelectorAll("[data-wkey]").forEach((inp) => inp.oninput = () => saveWeight(inp.dataset.wkey, inp.value));
+    main.querySelectorAll("[data-wkey]").forEach((inp) => inp.oninput = () => saveWeight(inp.dataset.wkey, inp.value, inp.dataset.unit));
 
     if (P.phase === "rest") {
       ctl.innerHTML = `<button class="side" id="cMinus">−15 s</button><button class="side" id="cPlus">+15 s</button><button class="big" id="cSkip">Skip rest</button>`;
@@ -864,7 +1132,7 @@ function render() {
       $("cSkip").onclick = skipRest;
     } else if (P.phase === "done") {
       ctl.innerHTML = `<button class="side" id="cUndo">Undo</button><button class="big" id="cNext">${nextLabel}</button>`;
-      $("cUndo").onclick = undoSet; $("cNext").onclick = nextBlock;
+      $("cUndo").onclick = undoSet; wireNext(last);
     } else {
       ctl.innerHTML = `<button class="side" id="cPrev" ${P.bi === 0 ? "hidden" : ""} aria-label="Previous block">‹ Back</button>
         ${P.set > 0 ? `<button class="side" id="cUndo">Undo</button>` : ""}
@@ -896,7 +1164,7 @@ function render() {
     if (P.phase === "done") {
       main.innerHTML = head + `<p class="pmove">Block done<small>${P.rounds} round${P.rounds > 1 ? "s" : ""} complete</small></p><div class="ivl">${list}</div>`;
       ctl.innerHTML = `<button class="side" id="cAgain">Repeat</button><button class="big" id="cNext">${nextLabel}</button>`;
-      $("cAgain").onclick = () => loadBlock(P.bi); $("cNext").onclick = nextBlock;
+      $("cAgain").onclick = () => loadBlock(P.bi); wireNext(last);
       return;
     }
     const [name, , type] = b.intervals[P.ii];
@@ -936,7 +1204,7 @@ function render() {
     if (P.phase === "done") {
       main.innerHTML = head + (isTimer ? `<p class="pmove">Stretch done<small>Nice and loose.</small></p>` : `<p class="pmove">Time!<small>${P.amrapCount} round${P.amrapCount === 1 ? "" : "s"} completed</small></p>${moves}`);
       ctl.innerHTML = `<button class="side" id="cAgain">Repeat</button><button class="big" id="cNext">${nextLabel}</button>`;
-      $("cAgain").onclick = () => loadBlock(P.bi); $("cNext").onclick = nextBlock;
+      $("cAgain").onclick = () => loadBlock(P.bi); wireNext(last);
       return;
     }
     main.innerHTML = head + `<div class="pmoves">${moves}</div>${noteLine}
@@ -950,7 +1218,7 @@ function render() {
     if (P.phase === "paused") { $("cStop").onclick = () => loadBlock(P.bi); $("cRes").onclick = resume; }
     else if (isTimer) {
       $("cPause").onclick = pause;
-      $("cEnd").onclick = () => { P.phase = "done"; SFX.done(); render(); };
+      $("cEnd").onclick = blockDone;
     } else {
       $("cPause").onclick = pause;
       $("cMinusR").onclick = () => { if (P.amrapCount) { P.amrapCount--; render(); } };
@@ -960,10 +1228,205 @@ function render() {
   }
 }
 
-/* keyboard: space/enter = main button, esc = close */
+/* ============ settings modal ============ */
+const CHANGELOG = Array.isArray(window.CHANGELOG) ? window.CHANGELOG : [];
+const APP_VERSION = CHANGELOG[0] ? String(CHANGELOG[0].version) : null;
+const SET_TABS = [
+  { id: "timers", icon: "⏱", long: "Timers", short: "Timers" },
+  { id: "sound", icon: "🔊", long: "Sound & haptics", short: "Sound" },
+  { id: "workout", icon: "🏋", long: "Workout", short: "Workout" },
+  { id: "about", icon: "ℹ", long: "About", short: "About" },
+];
+let setTab = "timers", setOpener = null, resetAsk = false;
+const settingsOpen = () => $("setWrap").classList.contains("open");
+
+// "New" dot on the Settings buttons until the About tab is opened for this version
+function syncNewDot() {
+  const seen = store.get("rh.lastSeenVersion", null);
+  document.querySelectorAll("[data-newdot]").forEach((el) => { el.hidden = !APP_VERSION || seen === APP_VERSION; });
+}
+function markSeen() { if (APP_VERSION) { store.set("rh.lastSeenVersion", APP_VERSION); syncNewDot(); } }
+syncNewDot();
+
+/* controls */
+const attrVal = (v) => esc(JSON.stringify(v));
+const srow = (label, desc, ctl, inline = false) =>
+  `<div class="srow${inline ? " inline" : ""}"><div><p class="lbl">${label}</p>${desc ? `<p class="desc">${desc}</p>` : ""}</div><div class="ctl">${ctl}</div></div>`;
+const switchCtl = (path, label, disabled = false) =>
+  `<button class="switch" role="switch" aria-checked="${!!settings.get(path)}" aria-label="${esc(label)}" data-act="toggle" data-path="${path}" data-f="${path}" ${disabled ? "disabled" : ""}><i></i></button>`;
+const segCtl = (path, label, options) =>
+  `<div class="seg" role="radiogroup" aria-label="${esc(label)}">${options.map(([v, t]) =>
+    `<button role="radio" aria-checked="${settings.get(path) === v}" data-act="set" data-path="${path}" data-val="${attrVal(v)}" data-f="${path}=${v}">${t}</button>`).join("")}</div>`;
+const stepCtl = (path, label, d, min, max, show) => {
+  const v = settings.get(path);
+  return `<div class="sstep" role="group" aria-label="${esc(label)}">
+    <button data-act="step" data-path="${path}" data-d="${-d}" data-min="${min}" data-max="${max}" data-f="${path}-" aria-label="Less" ${v <= min ? "disabled" : ""}>−</button>
+    <span class="val tnum" aria-live="polite">${show(v)}</span>
+    <button data-act="step" data-path="${path}" data-d="${d}" data-min="${min}" data-max="${max}" data-f="${path}+" aria-label="More" ${v >= max ? "disabled" : ""}>+</button></div>`;
+};
+// Rest: "Program rest" until − or + is tapped, then a custom time for every week.
+function restRow(path, label, acc) {
+  const v = settings.get(path), pr = programRests(acc);
+  const prog = `Program: ${[...new Set(pr.list)].map(fmtRest).join(" / ") || fmtRest(pr.current)}${acc ? " (suggested)" : ""}`;
+  const ctl = `<div class="sstep" role="group" aria-label="${esc(label)}">
+      <button data-act="rest" data-path="${path}" data-acc="${acc ? 1 : ""}" data-d="-15" data-f="${path}-" aria-label="15 seconds less" ${v != null && v <= 15 ? "disabled" : ""}>−</button>
+      <span class="val tnum${v == null ? " prog" : ""}" aria-live="polite">${v == null ? "Program rest" : fmtRest(v)}</span>
+      <button data-act="rest" data-path="${path}" data-acc="${acc ? 1 : ""}" data-d="15" data-f="${path}+" aria-label="15 seconds more" ${v != null && v >= 300 ? "disabled" : ""}>+</button></div>` +
+    (v != null ? `<button class="linkbtn" data-act="set" data-path="${path}" data-val="null" data-f="${path}+">Use program rest</button>` : "");
+  return srow(label, v == null ? prog : `Custom, every week. ${prog}`, ctl);
+}
+
+function timersHtml() {
+  return restRow("timers.mainRest", "Main lift rest", false) +
+    restRow("timers.accRest", "Accessory rest", true) +
+    srow("Change between exercises", "Get-ready time between exercises and sides in timed blocks. It comes out of the block’s rest.",
+      stepCtl("timers.changeSecs", "Change between exercises", 1, 3, 10, (v) => `${v} s`)) +
+    srow("Countdown before timed work", "Before a timed block or stretch starts, and when you resume.",
+      segCtl("timers.countdownSecs", "Countdown before timed work", [[0, "Off"], [3, "3 s"], [5, "5 s"]])) +
+    srow("Cool-down stretch", "Added at the end of every workout.",
+      segCtl("timers.stretchSecs", "Cool-down stretch", [[0, "Off"], [180, "3 min"], [300, "5 min"]])) +
+    srow("Stretch minute chime", "A soft chime each minute, as a cue to switch stretches.",
+      switchCtl("timers.stretchChime", "Stretch minute chime", !cfg.timers.stretchSecs), true);
+}
+function soundHtml() {
+  const vol = Math.round(cfg.sound.volume * 100);
+  return srow("Sound", "Beeps and countdown ticks. On iPhone, sounds follow the ring/silent switch.", switchCtl("sound.on", "Sound"), true) +
+    srow("Volume", "", `<div class="slider"><input type="range" id="volRange" min="0" max="100" step="5" value="${vol}" aria-label="Volume" aria-valuetext="${vol}%" data-f="sound.volume"><output id="volOut" for="volRange" aria-live="polite">${vol}%</output></div>
+      <button class="btn" data-act="test" data-f="test">Test sound</button>`) +
+    srow("Vibration", canVibrate ? "Buzzes with each cue (Android)." : "Not supported on this device.",
+      switchCtl("sound.vibrate", "Vibration", !canVibrate), true) +
+    srow("Voice cues", canSpeak ? "Speaks “Set 2 of 3”, “Rest”, “Change”, the next exercise and “Workout complete”, using your device’s built-in voice. Works offline." : "Not supported on this device.",
+      switchCtl("sound.voice", "Voice cues", !canSpeak), true);
+}
+function workoutHtml() {
+  return srow("Weight units", "Weights you’ve already logged keep the unit they were logged in.",
+      segCtl("workout.units", "Weight units", [["lb", "lb"], ["kg", "kg"]])) +
+    srow("Log weights", "Off hides the weight boxes in the player. Logged weights are kept.", switchCtl("workout.logWeights", "Log weights"), true) +
+    srow("Coach notes in player", "Shows a Notes button in the player’s top bar with the day’s coach notes.", switchCtl("workout.showNotes", "Coach notes in player"), true) +
+    srow("Auto-advance to next block", "When a block is done, moves on after 10 s. Tap the button to stay. Never skips past the end of the workout.",
+      switchCtl("workout.autoAdvance", "Auto-advance to next block"), true);
+}
+function aboutHtml() {
+  if (!CHANGELOG.length) return `<p class="about-ver">Strength Workout</p><p class="about-upd">No changelog available.</p>`;
+  const mon = (ym) => {
+    const [y, m] = String(ym || "").split("-").map(Number);
+    return y && m ? new Date(y, m - 1, 1).toLocaleDateString(undefined, { month: "short", year: "numeric" }) : esc(ym || "");
+  };
+  return `<p class="about-ver">Version ${esc(APP_VERSION)} · ${mon(CHANGELOG[0].date)}</p>
+    <p class="about-upd">Updates arrive automatically. Open the app once while online, then reopen it.</p>
+    <h3 style="margin:18px 0 6px">What’s new</h3>` +
+    CHANGELOG.map((e) => `<div class="chg"><h4>Version ${esc(e.version)}<span>${mon(e.date)}</span></h4>
+      <ul>${(e.items || []).map((i) => `<li>${esc(i)}</li>`).join("")}</ul></div>`).join("");
+}
+
+function renderTabs() {
+  $("setTabs").innerHTML = SET_TABS.map((t) => `<button class="set-tab" role="tab" id="stab-${t.id}" aria-controls="setPanel"
+    aria-selected="${t.id === setTab}" tabindex="${t.id === setTab ? 0 : -1}" data-tab="${t.id}"><span class="ic" aria-hidden="true">${t.icon}</span><span class="long">${t.long}</span><span class="short">${t.short}</span></button>`).join("");
+}
+function renderPanel(focusKey) {
+  const panel = $("setPanel"), tab = SET_TABS.find((t) => t.id === setTab);
+  panel.setAttribute("aria-labelledby", `stab-${setTab}`);
+  const body = { timers: timersHtml, sound: soundHtml, workout: workoutHtml, about: aboutHtml }[setTab]();
+  const foot = setTab === "about" ? "" : resetAsk
+    ? `<div class="set-foot"><span>Reset ${esc(tab.long)} to defaults?</span><button class="linkbtn danger" data-act="reset-yes" data-f="reset-yes">Reset</button><button class="linkbtn" data-act="reset-no" data-f="reset-no">Cancel</button></div>`
+    : `<div class="set-foot"><button class="linkbtn" data-act="reset" data-f="reset">Reset this tab to defaults</button></div>`;
+  panel.innerHTML = body + foot;
+  if (focusKey) {
+    const el = [...panel.querySelectorAll("[data-f]")].find((x) => x.dataset.f === focusKey);
+    (el && !el.disabled ? el : panel).focus();
+  }
+}
+function selectTab(id, focus) {
+  setTab = id; resetAsk = false;
+  renderTabs(); renderPanel(); $("setPanel").scrollTop = 0;
+  if (id === "about") markSeen();
+  if (focus) $(`stab-${id}`).focus();
+}
+function openSettings(opener) {
+  setOpener = opener; resetAsk = false;
+  $("setWrap").classList.add("open"); $("setWrap").setAttribute("aria-hidden", "false");
+  selectTab(setTab, true);
+}
+function closeSettings() {
+  $("setWrap").classList.remove("open"); $("setWrap").setAttribute("aria-hidden", "true");
+  if (setOpener && document.contains(setOpener) && setOpener.offsetParent) setOpener.focus();
+}
+$("setBtn").onclick = () => openSettings($("setBtn"));
+$("pSet").onclick = () => openSettings($("pSet"));
+$("setClose").onclick = closeSettings;
+$("setWrap").addEventListener("click", (e) => { if (e.target.id === "setWrap") closeSettings(); });
+$("setTabs").addEventListener("click", (e) => { const t = e.target.closest("[data-tab]"); if (t) selectTab(t.dataset.tab, true); });
+$("setTabs").addEventListener("keydown", (e) => {
+  const i = SET_TABS.findIndex((t) => t.id === setTab);
+  const n = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: SET_TABS.length - 1 }[e.key];
+  if (n === undefined) return;
+  e.preventDefault();
+  selectTab(SET_TABS[(n + SET_TABS.length) % SET_TABS.length].id, true);
+});
+$("setPanel").addEventListener("click", (e) => {
+  const el = e.target.closest("[data-act]");
+  if (!el || el.disabled) return;
+  const { act, path, f } = el.dataset;
+  if (act === "toggle") settings.set(path, !settings.get(path));
+  else if (act === "set") settings.set(path, JSON.parse(el.dataset.val));
+  else if (act === "step") settings.set(path, Math.min(+el.dataset.max, Math.max(+el.dataset.min, settings.get(path) + +el.dataset.d)));
+  else if (act === "rest") {
+    const cur = settings.get(path) ?? programRests(!!el.dataset.acc).current;
+    settings.set(path, Math.min(300, Math.max(15, cur + +el.dataset.d)));
+  }
+  else if (act === "test") { audio(); SFX.go(); say("Go"); return; }
+  else if (act === "reset") { resetAsk = true; renderPanel("reset-no"); return; }
+  else if (act === "reset-no") { resetAsk = false; renderPanel("reset"); return; }
+  else if (act === "reset-yes") {
+    resetAsk = false;
+    Object.entries(SETTINGS_DEFAULTS[setTab]).forEach(([k, v]) => settings.set(`${setTab}.${k}`, v));
+    renderPanel("reset"); toast(`${SET_TABS.find((t) => t.id === setTab).long} reset to defaults.`); return;
+  }
+  if (path === "sound.on" && cfg.sound.on) { audio(); tone(1000, 0.12); }
+  if (path === "sound.voice" && cfg.sound.voice) say("Voice cues on");
+  renderPanel(f);
+});
+$("setPanel").addEventListener("input", (e) => {
+  if (e.target.id !== "volRange") return;
+  const pct = +e.target.value;
+  settings.set("sound.volume", pct / 100);
+  $("volOut").textContent = `${pct}%`; e.target.setAttribute("aria-valuetext", `${pct}%`);
+});
+
+// Settings apply right away, including mid-workout.
+settings.onChange((path) => {
+  if (path === "sound.on") syncSound();
+  if (!$("player").classList.contains("open") || !P.day) return;
+  if (["timers.changeSecs", "timers.stretchSecs", "timers.stretchChime"].includes(path)) rebuildBlocks();
+  if (path === "workout.showNotes") { syncNotes(); if (!cfg.workout.showNotes) closeNotes(); }
+  if (P.phase !== "countdown") render();
+});
+
+// Keep Tab inside an open dialog.
+function trapFocus(e, root) {
+  const els = [...root.querySelectorAll('button:not([disabled]):not([tabindex="-1"]), input:not([disabled]), [tabindex="0"]')]
+    .filter((el) => el.offsetParent !== null);
+  if (!els.length) return;
+  const first = els[0], last = els[els.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  else if (!root.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+}
+
+/* keyboard: space = main button, esc = close the top-most layer */
 document.addEventListener("keydown", (e) => {
+  if (settingsOpen()) {
+    if (e.key === "Escape") { e.preventDefault(); closeSettings(); }
+    else if (e.key === "Tab") trapFocus(e, $("setModal"));
+    return;
+  }
   if ($("sheetWrap").classList.contains("open") && e.key === "Escape") { closeSheet(); return; }
   if (!$("player").classList.contains("open")) return;
+  if (!$("notesPanel").hidden) {
+    if (e.key === "Escape") closeNotes();
+    else if (e.key === "Tab") trapFocus(e, $("notesPanel"));
+    return;
+  }
   if (e.target.tagName === "INPUT") return;
   if (e.key === "Escape") closePlayer();
   if (e.key === " ") { e.preventDefault(); const bigBtn = $("pCtl").querySelector(".big"); bigBtn && bigBtn.click(); }
