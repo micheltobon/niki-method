@@ -141,6 +141,28 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--work); outl
 .blk-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
 .blk-h h3 { margin: 0; font-size: 1.05rem; color: var(--work); font-weight: 700; }
 .blk-h button { background: none; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: .9rem; color: var(--muted); }
+.timed { margin-right: 6px; font-weight: 400; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* rearrange mode: compact rows with a drag grip */
+.sheet .start-row { align-items: center; }
+.rearr-tog { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-weight: 700; cursor: pointer; }
+.order-note { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 4px; color: var(--muted); font-size: .92rem; }
+.order-note .linkbtn { min-height: 44px; padding: 8px 2px; }
+.blk.row { position: relative; display: flex; align-items: center; gap: 12px; padding: 8px 0; min-height: 64px; background: var(--surface); }
+.blk.row .rname { flex: 1; min-width: 0; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; font-size: 1.05rem; line-height: 1.3; }
+.blk.row .rname b { color: var(--work); }
+.blk.row .rname .ex { color: var(--text); }
+.blk.row.pinned { opacity: .6; }
+.blk.row .pin { flex: none; color: var(--muted); font-size: .85rem; padding-right: 4px; }
+.grip {
+  flex: none; width: 48px; height: 48px; display: inline-flex; align-items: center; justify-content: center;
+  background: none; border: 1px solid var(--line); border-radius: 12px; color: var(--muted); touch-action: none; cursor: grab;
+}
+.blk.row.shift { transition: transform .15s ease; }
+.blk.row.dragging { z-index: 2; background: var(--surface-2); border-radius: var(--radius-sm); box-shadow: 0 10px 28px rgba(0, 0, 0, .45); }
+.blk.row.dragging .grip { cursor: grabbing; color: var(--text); border-color: var(--work); }
+body.dragging-sheet { user-select: none; -webkit-user-select: none; cursor: grabbing; }
+@media (prefers-reduced-motion: reduce) { .blk.row.shift { transition: none; } }
 .mv { margin: 8px 0 0; font-size: 1.2rem; font-weight: 700; line-height: 1.25; }
 .mv small { display: block; font-weight: 400; color: var(--muted); font-size: .95rem; }
 .presc { margin: 8px 0 0; color: var(--muted); }
@@ -611,13 +633,44 @@ function freeBlock(d) {
     sets: 3, reps: `${reps} reps each`, load: "Your choice", rest: main.rest,
   };
 }
-function dayBlocks(d) {
+// The day's blocks in the plan's order: changes inserted, plus the free workout.
+function planBlocks(d) {
   const blocks = d.blocks.map((b) => b.kind === "intervals" ? { ...b, intervals: withChanges(b.intervals, cfg.timers.changeSecs) } : b);
   const free = cfg.workout.freeWorkout && freeBlock(d);
   if (free) blocks.push(free);
+  return blocks;
+}
+// What the sheet and player show: the custom order if there is one, then the stretch, always last.
+function dayBlocks(d) {
+  const blocks = applyOrder(d, planBlocks(d));
   if (cfg.timers.stretchSecs) blocks.push(stretchBlock());
   return blocks;
 }
+
+/* ============ custom block order, per day (rh.order) ============
+   { "W2D1@2026-12-01": ["Upper strength", "Lower strength", ...] }, blocks by label.
+   Only that date changes; the plan in programs.js never does. A block missing from
+   the saved list (e.g. the free workout switched on later) keeps its usual spot. */
+let blockOrder = store.get("rh.order", {});
+(function pruneOrder() {   // drop orders for days more than ~2 months back
+  const cutoff = addDays(TODAY, -60);
+  const old = Object.keys(blockOrder).filter((k) => (k.split("@")[1] || "") < cutoff);
+  if (old.length) { old.forEach((k) => delete blockOrder[k]); store.set("rh.order", blockOrder); }
+})();
+function applyOrder(d, blocks) {
+  const saved = blockOrder[dayKey(d)];
+  if (!Array.isArray(saved)) return blocks;
+  const out = blocks.filter((b) => saved.includes(b.label)).sort((a, b) => saved.indexOf(a.label) - saved.indexOf(b.label));
+  blocks.forEach((b, i) => { if (!saved.includes(b.label)) out.splice(Math.min(i, out.length), 0, b); });
+  return out;
+}
+function saveOrder(d, labels) {
+  const plan = planBlocks(d).map((b) => b.label);
+  if (labels.join("\n") === plan.join("\n")) delete blockOrder[dayKey(d)];   // back to the plan
+  else blockOrder[dayKey(d)] = labels;
+  store.set("rh.order", blockOrder);
+}
+const hasCustomOrder = (d) => !!blockOrder[dayKey(d)];
 
 /* rest between sets: a custom main or accessory rest from settings, else the program's */
 const isAccessory = (b) => !!b.restSuggested || /^accessory/i.test(b.label);
@@ -831,29 +884,130 @@ function blockMoves(b) {
   if (b.kind === "info" || b.kind === "timer") return `<p class="presc">${esc(b.text)}</p>`;
   return b.movements.map((m) => `<p class="mv">${esc(m.name)}<small>${esc(m.detail || "")}</small></p>`).join("");
 }
+/* compact view, for rearranging: "Lower strength – DB glute bridge, Band abduction" */
+const isTimed = (b) => b.kind === "intervals" || b.kind === "amrap" || b.kind === "timer";
+const timedIcon = (b) => isTimed(b) ? `<span class="timed" role="img" aria-label="Timed block">⏱️</span>` : "";
+function blockSummary(b) {
+  const names = b.kind === "intervals" ? b.intervals.filter((x) => x[2] === "work").map((x) => x[0].replace(/,?\s+([Ll]eft|[Rr]ight|L|R)$/, ""))
+    : b.movements ? b.movements.map((m) => m.name) : [];
+  return [...new Set(names)].join(", ");
+}
+const GRIP = `<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.7"/><circle cx="15" cy="6" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></svg>`;
+
+let sheetDay = null, rearranging = false;
 function openSheet(d) {
-  const s = $("sheet"), blocks = dayBlocks(d);
+  sheetDay = d; rearranging = false;
+  renderSheet();
+  $("sheetWrap").classList.add("open");
+  $("sheetWrap").setAttribute("aria-hidden", "false");
+  $("sheetClose").focus();
+}
+function renderSheet(focusSel) {
+  const d = sheetDay, s = $("sheet"), blocks = dayBlocks(d);
+  const movable = blocks.filter((b) => b.kind !== "timer").length;
+  const canReorder = movable > 1;
+  if (!canReorder) rearranging = false;
+  const custom = hasCustomOrder(d);
+  const body = rearranging
+    ? blocks.map((b) => {
+      const pinned = b.kind === "timer";
+      const sum = blockSummary(b);
+      return `<div class="blk row${pinned ? " pinned" : ""}" ${pinned ? "" : `data-label="${esc(b.label)}"`}>
+        <span class="rname">${timedIcon(b)}<b>${esc(b.label)}</b>${sum ? `<span class="ex"> – ${esc(sum)}</span>` : ""}</span>
+        ${pinned ? `<span class="pin">Always last</span>` : `<button class="grip" aria-label="Move ${esc(b.label)}" aria-describedby="gripHelp">${GRIP}</button>`}
+      </div>`;
+    }).join("") + `<p class="sr" id="gripHelp">Drag, or use the up and down arrow keys, to move this block.</p>`
+    : blocks.map((b, i) => `
+      <div class="blk">
+        <div class="blk-h"><h3>${timedIcon(b)}${esc(b.label)}${b.note ? ` <span style="color:var(--muted);font-weight:400">· ${esc(b.note)}</span>` : ""}</h3>
+        ${blocks.length > 1 ? `<button data-start="${i}">Start here</button>` : ""}</div>
+        ${blockMoves(b)}
+        ${prescription(b) ? `<p class="presc">${prescription(b)}</p>` : ""}
+      </div>`).join("");
   s.innerHTML = `
     <div class="sheet-head">
       <div><h2 id="sheetTitle">${esc(fmtLong(d.date))}</h2><p class="sub">${esc(d.id)} · ${esc(d.pattern)}</p></div>
       <button class="x" id="sheetClose" aria-label="Close">✕</button>
     </div>
-    <div class="start-row"><button class="btn btn-primary btn-lg" id="sheetStart">${doneDays[dayKey(d)] ? "Do it again" : "Start workout"}</button></div>
-    ${blocks.map((b, i) => `
-      <div class="blk">
-        <div class="blk-h"><h3>${esc(b.label)}${b.note ? ` <span style="color:var(--muted);font-weight:400">· ${esc(b.note)}</span>` : ""}</h3>
-        ${blocks.length > 1 ? `<button data-start="${i}">Start here</button>` : ""}</div>
-        ${blockMoves(b)}
-        ${prescription(b) ? `<p class="presc">${prescription(b)}</p>` : ""}
-      </div>`).join("")}
-    ${d.notes ? `<div class="notes"><h4>Coach notes</h4>${esc(d.notes)}</div>` : ""}
+    <div class="start-row"><button class="btn btn-primary btn-lg" id="sheetStart">${doneDays[dayKey(d)] ? "Do it again" : "Start workout"}</button>
+      ${canReorder ? `<label class="rearr-tog"><span>Rearrange</span><button class="switch" role="switch" id="rearrTog" aria-checked="${rearranging}" aria-label="Rearrange blocks"><i></i></button></label>` : ""}</div>
+    ${custom ? `<p class="order-note">Custom order for this day<button class="linkbtn" id="orderReset">Reset order</button></p>` : ""}
+    <div class="blks${rearranging ? " rearr" : ""}" id="sheetBlocks">${body}</div>
+    ${d.notes && !rearranging ? `<div class="notes"><h4>Coach notes</h4>${esc(d.notes)}</div>` : ""}
+    <p class="sr" id="sheetLive" aria-live="polite"></p>
   `;
-  $("sheetWrap").classList.add("open");
-  $("sheetWrap").setAttribute("aria-hidden", "false");
   $("sheetClose").onclick = closeSheet;
   $("sheetStart").onclick = () => { audio(); closeSheet(); openPlayer(d, 0); };
   s.querySelectorAll("[data-start]").forEach((b) => b.onclick = () => { audio(); closeSheet(); openPlayer(d, +b.dataset.start); });
-  $("sheetClose").focus();
+  if ($("rearrTog")) $("rearrTog").onclick = () => { rearranging = !rearranging; renderSheet("#rearrTog"); };
+  if ($("orderReset")) $("orderReset").onclick = () => {
+    delete blockOrder[dayKey(d)]; store.set("rh.order", blockOrder);
+    renderSheet(rearranging ? "#rearrTog" : "#sheetStart"); $("sheetLive").textContent = "Back to the plan’s order.";
+  };
+  s.querySelectorAll(".grip").forEach(wireGrip);
+  if (focusSel) s.querySelector(focusSel)?.focus();
+}
+
+/* drag a block by its grip (pointer events: works for touch on iPhone and for a mouse) */
+const movableRows = () => [...$("sheetBlocks").querySelectorAll(".row[data-label]")];
+function moveBlock(from, to) {
+  const labels = movableRows().map((r) => r.dataset.label);
+  if (to < 0 || to >= labels.length || to === from) return false;
+  const [x] = labels.splice(from, 1); labels.splice(to, 0, x);
+  saveOrder(sheetDay, labels);
+  renderSheet(`.row[data-label="${CSS.escape(x)}"] .grip`);
+  $("sheetLive").textContent = `${x}, position ${to + 1} of ${labels.length}`;
+  return true;
+}
+function wireGrip(grip) {
+  grip.addEventListener("keydown", (e) => {
+    if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
+    e.preventDefault();
+    const rows = movableRows(), i = rows.indexOf(grip.closest(".row"));
+    moveBlock(i, i + (e.key === "ArrowUp" ? -1 : 1));
+  });
+  grip.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0) return;
+    e.preventDefault();
+    const sheet = $("sheet"), row = grip.closest(".row"), rows = movableRows(), from = rows.indexOf(row);
+    const tops = rows.map((r) => r.offsetTop), h = row.offsetHeight;
+    const startY = e.clientY, startScroll = sheet.scrollTop;
+    let to = from, y = e.clientY, raf = 0;
+    try { grip.setPointerCapture(e.pointerId); } catch (err) { /* pointer already gone */ }
+    row.classList.add("dragging"); document.body.classList.add("dragging-sheet");
+    rows.forEach((r) => r !== row && r.classList.add("shift"));
+    const update = () => {
+      const dy = y - startY + sheet.scrollTop - startScroll;
+      row.style.transform = `translateY(${dy}px)`;
+      const center = tops[from] + dy + h / 2;
+      const mid = (j) => tops[j] + rows[j].offsetHeight / 2;
+      to = from;
+      for (let j = from + 1; j < rows.length; j++) if (center > mid(j)) to = j;
+      for (let j = from - 1; j >= 0; j--) if (center < mid(j)) to = j;
+      rows.forEach((r, j) => {
+        if (r === row) return;
+        const shift = j > from && j <= to ? -h : j < from && j >= to ? h : 0;
+        r.style.transform = shift ? `translateY(${shift}px)` : "";
+      });
+    };
+    const autoscroll = () => {   // drag near the top or bottom edge to scroll the sheet
+      const box = sheet.getBoundingClientRect(), edge = 70;
+      const v = y < box.top + edge ? -(box.top + edge - y) : y > box.bottom - edge ? y - (box.bottom - edge) : 0;
+      if (v) { sheet.scrollTop += Math.max(-18, Math.min(18, v / 3)); update(); }
+      raf = requestAnimationFrame(autoscroll);
+    };
+    raf = requestAnimationFrame(autoscroll);
+    const onMove = (ev) => { y = ev.clientY; update(); };
+    const onUp = () => {
+      cancelAnimationFrame(raf);
+      grip.removeEventListener("pointermove", onMove);
+      grip.removeEventListener("pointerup", onUp); grip.removeEventListener("pointercancel", onUp);
+      document.body.classList.remove("dragging-sheet");
+      if (!moveBlock(from, to)) { rows.forEach((r) => { r.style.transform = ""; r.classList.remove("shift", "dragging"); }); grip.focus(); }
+    };
+    grip.addEventListener("pointermove", onMove);
+    grip.addEventListener("pointerup", onUp); grip.addEventListener("pointercancel", onUp);
+  });
 }
 function closeSheet() { $("sheetWrap").classList.remove("open"); $("sheetWrap").setAttribute("aria-hidden", "true"); }
 $("sheetWrap").addEventListener("click", (e) => { if (e.target.id === "sheetWrap") closeSheet(); });

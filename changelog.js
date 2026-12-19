@@ -7,6 +7,12 @@
 */
 window.CHANGELOG = [
   {
+    version: "1.6", date: "2026-12", items: [
+      "Change the order of a day’s blocks: tap Rearrange on the day, then drag the handles. Only that day changes, and Reset order puts it back",
+      "Timed blocks are marked with ⏱️",
+    ],
+  },
+  {
     version: "1.5", date: "2026-12", items: [
       "New Free workout block after the finisher (Tue–Fri): 2 exercises of your choice, 3 supersets, with the week’s reps and rest",
       "Turn it off in Settings → Workout",
